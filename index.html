@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古賀 響希 Portfolio</title>
+  <!-- 丸みがあって読みやすいGoogle Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --text-main: #1e2230;
+      --text-sub: #586074;
+      /* ネオンカラーの明るい赤・青・黄色 */
+      --neon-red: #ff2a6d;
+      --neon-blue: #00d2ff;
+      --neon-yellow: #ffe600;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --border-color: #1e2230;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ===== 背景の大小さまざまなネオン丸装飾 ===== */
+    .bg-bubbles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.72;
+      animation: float 9s ease-in-out infinite alternate;
+    }
+
+    /* 赤系ネオン丸 */
+    .b-red-1 {
+      width: 190px; height: 190px;
+      background: var(--neon-red);
+      box-shadow: 0 0 28px rgba(255, 42, 109, 0.45);
+      top: 4%; left: -40px;
+    }
+    .b-red-2 {
+      width: 48px; height: 48px;
+      background: var(--neon-red);
+      box-shadow: 0 0 16px rgba(255, 42, 109, 0.5);
+      top: 52%; right: 8%;
+      animation-delay: -2s;
+    }
+    .b-red-3 {
+      width: 110px; height: 110px;
+      background: var(--neon-red);
+      box-shadow: 0 0 22px rgba(255, 42, 109, 0.4);
+      bottom: 6%; left: 12%;
+      animation-delay: -4s;
+    }
+
+    /* 青系ネオン丸 */
+    .b-blue-1 {
+      width: 220px; height: 220px;
+      background: var(--neon-blue);
+      box-shadow: 0 0 30px rgba(0, 210, 255, 0.45);
+      top: 14%; right: -55px;
+      animation-delay: -1.5s;
+    }
+    .b-blue-2 {
+      width: 64px; height: 64px;
+      background: var(--neon-blue);
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.5);
+      top: 38%; left: 7%;
+      animation-delay: -3.5s;
+    }
+    .b-blue-3 {
+      width: 34px; height: 34px;
+      background: var(--neon-blue);
+      box-shadow: 0 0 14px rgba(0, 210, 255, 0.55);
+      bottom: 18%; right: 22%;
+    }
+
+    /* 黄色系ネオン丸 */
+    .b-yellow-1 {
+      width: 145px; height: 145px;
+      background: var(--neon-yellow);
+      box-shadow: 0 0 26px rgba(255, 230, 0, 0.55);
+      top: 26%; left: 22%;
+      animation-delay: -2.5s;
+    }
+    .b-yellow-2 {
+      width: 240px; height: 240px;
+      background: var(--neon-yellow);
+      box-shadow: 0 0 32px rgba(255, 230, 0, 0.45);
+      bottom: -60px; right: -40px;
+      animation-delay: -5s;
+    }
+    .b-yellow-3 {
+      width: 42px; height: 42px;
+      background: var(--neon-yellow);
+      box-shadow: 0 0 15px rgba(255, 230, 0, 0.6);
+      top: 68%; left: 4%;
+      animation-delay: -1s;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-18px) scale(1.04); }
+    }
+
+    /* ===== レイアウト共通 ===== */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* ===== ナビゲーション ===== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 3px solid var(--border-color);
+      border-radius: 999px;
+      padding: 12px 26px;
+      box-shadow: 0 6px 0 var(--border-color);
+      margin-bottom: 44px;
+    }
+
+    .logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .logo-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      transition: transform 0.15s, background-color 0.15s;
+    }
+
+    nav a:hover {
+      background-color: var(--neon-yellow);
+      transform: translateY(-2px);
+    }
+
+    /* ===== ヒーロー / プロフィール ===== */
+    .hero {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 3px solid var(--border-color);
+      border-radius: 36px;
+      padding: 40px 36px;
+      box-shadow: 0 8px 0 var(--border-color);
+      margin-bottom: 56px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 3px solid var(--border-color);
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-yellow));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .hero-info {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: var(--neon-blue);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border-color);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .affiliation {
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .affiliation span {
+      display: inline-block;
+      margin-right: 10px;
+    }
+
+    .hero p {
+      color: var(--text-sub);
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .skill-tag {
+      background: #f4f6fb;
+      border: 2px solid var(--border-color);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .sns-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ===== セクション見出し ===== */
+    .section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-white);
+      border: 3px solid var(--border-color);
+      border-radius: 999px;
+      padding: 8px 26px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      box-shadow: 0 5px 0 var(--border-color);
+      margin-bottom: 28px;
+    }
+
+    .section-title .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--neon-red);
+    }
+
+    /* ===== ゲーム作品カード ===== */
+    .works-list {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .work-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 3px solid var(--border-color);
+      border-radius: 36px;
+      padding: 32px;
+      box-shadow: 0 8px 0 var(--border-color);
+      transition: transform 0.2s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .work-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .work-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .work-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-pill {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--border-color);
+      background: var(--neon-yellow);
+      box-shadow: 0 3px 0 var(--border-color);
+      transition: transform 0.15s;
+    }
+
+    .btn-pill.blue {
+      background: var(--neon-blue);
+    }
+
+    .btn-pill.red {
+      background: var(--neon-red);
+      color: #ffffff;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .work-body {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* サムネイル・動画枠 */
+    .media-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 24px;
+      border: 3px solid var(--border-color);
+      background: #f0f4f8;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .media-box img,
+    .media-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 基本情報エリア */
+    .info-box {
+      background: #ffffff;
+      border: 2px solid var(--border-color);
+      border-radius: 24px;
+      padding: 20px 22px;
+    }
+
+    .info-box-heading {
+      display: inline-block;
+      background: var(--neon-red);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .spec-list {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px 14px;
+      font-size: 0.95rem;
+      align-items: baseline;
+    }
+
+    .spec-label {
+      font-weight: 800;
+      background: #f3f5fa;
+      padding: 3px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-size: 0.86rem;
+    }
+
+    .spec-value {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .implemented-block {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px dashed #d5dbe7;
+    }
+
+    .implemented-block .spec-label {
+      display: inline-block;
+      background: var(--neon-yellow);
+      margin-bottom: 8px;
+    }
+
+    .implemented-list {
+      padding-left: 20px;
+      font-size: 0.94rem;
+    }
+
+    .implemented-list li {
+      margin-bottom: 4px;
+    }
+
+    /* ===== フッター ===== */
+    footer {
+      text-align: center;
+      margin-top: 64px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    /* ===== スマホ・タブレット対応 ===== */
+    @media (max-width: 768px) {
+      .work-body {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        gap: 12px;
+        border-radius: 28px;
+      }
+      .hero {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 背景の大小ネオン丸 -->
+  <div class="bg-bubbles" aria-hidden="true">
+    <div class="bubble b-red-1"></div>
+    <div class="bubble b-red-2"></div>
+    <div class="bubble b-red-3"></div>
+    <div class="bubble b-blue-1"></div>
+    <div class="bubble b-blue-2"></div>
+    <div class="bubble b-blue-3"></div>
+    <div class="bubble b-yellow-1"></div>
+    <div class="bubble b-yellow-2"></div>
+    <div class="bubble b-yellow-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- ヘッダー -->
+    <header>
+      <div class="logo">
+        <span class="logo-dots">
+          <span style="background: var(--neon-red);"></span>
+          <span style="background: var(--neon-blue);"></span>
+          <span style="background: var(--neon-yellow);"></span>
+        </span>
+        GAME PROGRAMMER PORTFOLIO
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#works">Works</a>
+      </nav>
+    </header>
+
+    <!-- プロフィール -->
+    <section id="about" class="hero">
+      <div class="avatar">ICON</div>
+      <div class="hero-info">
+        <span class="role-badge">ゲームプログラマー志望</span>
+        <h1>古賀 響希 / Hibiki Koga</h1>
+        <div class="affiliation">
+          <span>バンタンゲームアカデミー</span>
+          <span>ゲーム学部</span>
+          <span>ゲームプログラマー専攻</span>
+          <span>2028年卒業予定</span>
+        </div>
+        <p>
+          遊んで気持ちいい手触りと、分かりやすい設計を意識してゲーム制作を行っています。
+          Unity / C# を中心に、アクションやパズルゲームのシステム実装に取り組んでいます。
+        </p>
+        <div class="skill-tags">
+          <span class="skill-tag">Unity</span>
+          <span class="skill-tag">C#</span>
+          <span class="skill-tag">Git / GitHub</span>
+        </div>
+        <div class="sns-links">
+          <!-- TODO: ご自身のX (Twitter) / GitHub URLに書き換えてください -->
+          <a href="https://x.com/" class="btn-pill blue" target="_blank" rel="noopener">Twitter (X)</a>
+          <a href="https://github.com/" class="btn-pill" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ゲーム制作物一覧 -->
+    <section id="works">
+      <h2 class="section-title">
+        <span class="dot"></span>
+        Works / ゲーム制作物
+      </h2>
+
+      <div class="works-list">
+
+        <!-- ===== 作品 1 ===== -->
+        <article class="work-card">
+          <div class="work-header">
+            <h3 class="work-title">作品タイトル 01</h3>
+            <div class="work-links">
+              <a href="#" class="btn-pill" target="_blank" rel="noopener">プレイ動画</a>
+              <a href="#" class="btn-pill blue" target="_blank" rel="noopener">GitHub</a>
+              <a href="#" class="btn-pill red" target="_blank" rel="noopener">OnPlay</a>
+            </div>
+          </div>
+
+          <div class="work-body">
+            <!-- スクリーンショットやプレイ動画を入れる場所 -->
+            <div class="media-box">
+              <!-- 画像を入れる場合は下のコメントを外してパスを指定 -->
+              <!-- <img src="images/game1.png" alt="作品1のスクリーンショット"> -->
+              ゲーム画面のスクリーンショット<br>（16:9 推奨）
+            </div>
+
+            <!-- 基本情報 -->
+            <div class="info-box">
+              <span class="info-box-heading">基本情報</span>
+              <dl class="spec-list">
+                <dt class="spec-label">ジャンル</dt>
+                <dd class="spec-value">3Dハイスピードアクション</dd>
+
+                <dt class="spec-label">開発環境</dt>
+                <dd class="spec-value">Unity 6 / C# / Visual Studio</dd>
+
+                <dt class="spec-label">制作期間</dt>
+                <dd class="spec-value">2026年8月 〜 2026年10月（約2ヶ月）</dd>
+
+                <dt class="spec-label">制作形態</dt>
+                <dd class="spec-value">個人制作（全工程を担当）</dd>
+              </dl>
+
+              <div class="implemented-block">
+                <span class="spec-label">実装したゲーム内容</span>
+                <ul class="implemented-list">
+                  <li>プレイヤーの移動・二段ジャンプ・ダッシュ挙動と入力バッファ処理</li>
+                  <li>ステートマシンを用いた敵AIの巡回・追跡・攻撃パターン制御</li>
+                  <li>ScriptableObjectを活用したステージ・パラメータ管理設計</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== 作品 2（チーム制作の例） ===== -->
+        <article class="work-card">
+          <div class="work-header">
+            <h3 class="work-title">作品タイトル 02</h3>
+            <div class="work-links">
+              <a href="#" class="btn-pill" target="_blank" rel="noopener">プレイ動画</a>
+              <a href="#" class="btn-pill blue" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+
+          <div class="work-body">
+            <div class="media-box">
+              ゲーム画面のスクリーンショット<br>（16:9 推奨）
+            </div>
+
+            <div class="info-box">
+              <span class="info-box-heading">基本情報</span>
+              <dl class="spec-list">
+                <dt class="spec-label">ジャンル</dt>
+                <dd class="spec-value">2D思考型パズル</dd>
+
+                <dt class="spec-label">開発環境</dt>
+                <dd class="spec-value">Unity / C# / GitHub</dd>
+
+                <dt class="spec-label">制作期間</dt>
+                <dd class="spec-value">2026年5月 〜 2026年7月（約3ヶ月）</dd>
+
+                <dt class="spec-label">制作形態</dt>
+                <dd class="spec-value">チーム制作（4名：プログラマー2名・デザイナー2名）</dd>
+              </dl>
+
+              <div class="implemented-block">
+                <span class="spec-label">実装したゲーム内容</span>
+                <ul class="implemented-list">
+                  <li>盤面データの管理および連鎖判定アルゴリズムの実装</li>
+                  <li>アンドゥ（1手戻す）機能のコマンドパターンによる実装</li>
+                  <li>UIアニメーション・サウンド再生マネージャーの構築</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Hibiki Koga Portfolio
+    </footer>
+  </div>
+
+</body>
+</html>
