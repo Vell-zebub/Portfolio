@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>古賀 響希 Portfolio</title>
+  <title>古賀 響希 Game Programmer Portfolio</title>
   <!-- 丸みがあって読みやすいGoogle Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -374,7 +374,11 @@
       align-items: start;
     }
 
-    /* サムネイル・動画枠 */
+    /* ===== サムネイル・複数画像スライダー枠 ===== */
+    .media-slider {
+      width: 100%;
+    }
+
     .media-box {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -382,6 +386,7 @@
       border: 3px solid var(--border-color);
       background: #f0f4f8;
       overflow: hidden;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -389,7 +394,52 @@
       font-weight: 700;
       font-size: 0.95rem;
       text-align: center;
-      padding: 16px;
+      padding: 0;
+    }
+
+    .slides-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .slides-track img {
+      width: 100%;
+      height: 100%;
+      flex-shrink: 0;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 画像下の丸いドット（ページネーション） */
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .slider-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 2px solid var(--border-color);
+      background-color: #d5dbe7; /* 未選択時の灰色 */
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.25s ease;
+    }
+
+    .slider-dot:hover {
+      background-color: var(--neon-blue);
+      transform: scale(1.15);
+    }
+
+    .slider-dot.active {
+      width: 26px; /* 選択中は少し横長カプセルに */
+      background-color: var(--neon-red);
     }
 
     .media-box img,
@@ -560,7 +610,7 @@
         <!-- ===== 作品 1 ===== -->
         <article class="work-card">
           <div class="work-header">
-            <h3 class="work-title">作品タイトル 01</h3>
+            <h3 class="work-title">ジェラードン サムネかるた</h3>
             <div class="work-links">
               <a href="#" class="btn-pill" target="_blank" rel="noopener">プレイ動画</a>
               <a href="#" class="btn-pill blue" target="_blank" rel="noopener">GitHub</a>
@@ -569,11 +619,17 @@
           </div>
 
           <div class="work-body">
-            <!-- スクリーンショットやプレイ動画を入れる場所 -->
-            <div class="media-box">
-              <!-- 画像を入れる場合は下のコメントを外してパスを指定 -->
-              <!-- <img src="images/game1.png" alt="作品1のスクリーンショット"> -->
-              ゲーム画面のスクリーンショット<br>（16:9 推奨）
+            <!-- スクリーンショット（複数枚スライダー） -->
+            <div class="media-slider">
+              <div class="media-box">
+                <div class="slides-track">
+                  <img src="images/work01-1.png" alt="作品1のスクリーンショット1">
+                  <img src="images/work01-2.png" alt="作品1のスクリーンショット2">
+                  <img src="images/work01-3.png" alt="作品1のスクリーンショット3">
+                </div>
+              </div>
+              <!-- 下の丸いドットはJSで自動生成されます -->
+              <div class="slider-dots" aria-label="スライド切り替え"></div>
             </div>
 
             <!-- 基本情報 -->
@@ -581,13 +637,13 @@
               <span class="info-box-heading">基本情報</span>
               <dl class="spec-list">
                 <dt class="spec-label">ジャンル</dt>
-                <dd class="spec-value">3Dハイスピードアクション</dd>
+                <dd class="spec-value">早押しクイズゲーム</dd>
 
                 <dt class="spec-label">開発環境</dt>
-                <dd class="spec-value">Unity 6 / C# / Visual Studio</dd>
+                <dd class="spec-value">Unity 6 / C# / VS Code</dd>
 
                 <dt class="spec-label">制作期間</dt>
-                <dd class="spec-value">2026年8月 〜 2026年10月（約2ヶ月）</dd>
+                <dd class="spec-value">一週間</dd>
 
                 <dt class="spec-label">制作形態</dt>
                 <dd class="spec-value">個人制作（全工程を担当）</dd>
@@ -596,9 +652,9 @@
               <div class="implemented-block">
                 <span class="spec-label">実装したゲーム内容</span>
                 <ul class="implemented-list">
-                  <li>プレイヤーの移動・二段ジャンプ・ダッシュ挙動と入力バッファ処理</li>
-                  <li>ステートマシンを用いた敵AIの巡回・追跡・攻撃パターン制御</li>
-                  <li>ScriptableObjectを活用したステージ・パラメータ管理設計</li>
+                  <li>画面上部に表示されたタイトルに合うサムネイルを選択する</li>
+                  <li>シーン移行もなくしたシンプルな設計</li>
+                  <li>CSVデータとScriptableObjectを使用<br>更に一括設定できるツールも活用</li>
                 </ul>
               </div>
             </div>
@@ -652,9 +708,36 @@
     </section>
 
     <footer>
-      &copy; 2026 Hibiki Koga Portfolio
+      &copy; 2026 Hibiki Koga Portfolio. All Rights Reserved.
     </footer>
   </div>
+<script>
+    document.querySelectorAll('.media-slider').forEach((slider) => {
+      const track = slider.querySelector('.slides-track');
+      const dotsContainer = slider.querySelector('.slider-dots');
+      if (!track || !dotsContainer) return;
 
+      const slides = track.querySelectorAll('img');
+      // 画像が1枚以下の場合はドットを表示しない
+      if (slides.length <= 1) return;
+
+      slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'slider-dot' + (index === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `${index + 1}枚目の画像を表示`);
+
+        dot.addEventListener('click', () => {
+          // スライドを横移動
+          track.style.transform = `translateX(-${index * 100}%)`;
+          // アクティブなドットを更新
+          dotsContainer.querySelectorAll('.slider-dot').forEach((d) => d.classList.remove('active'));
+          dot.classList.add('active');
+        });
+
+        dotsContainer.appendChild(dot);
+      });
+    });
+  </script>
 </body>
 </html>
