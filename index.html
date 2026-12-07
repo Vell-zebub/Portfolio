@@ -27,6 +27,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'M PLUS Rounded 1c', sans-serif;
       background-color: var(--bg-white);
@@ -136,6 +140,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       background: var(--card-bg);
       backdrop-filter: blur(8px);
       border: 3px solid var(--border-color);
@@ -148,7 +153,7 @@
     .logo {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       letter-spacing: 0.03em;
       display: flex;
       align-items: center;
@@ -158,6 +163,7 @@
     .logo-dots {
       display: inline-flex;
       gap: 5px;
+      flex-shrink: 0;
     }
 
     .logo-dots span {
@@ -169,7 +175,8 @@
 
     nav {
       display: flex;
-      gap: 12px;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     nav a {
@@ -218,7 +225,7 @@
 
     .hero-info {
       flex: 1;
-      min-width: 250px;
+      min-width: 260px;
     }
 
     .role-badge {
@@ -244,11 +251,9 @@
       font-weight: 700;
       font-size: 0.95rem;
       margin-bottom: 12px;
-    }
-
-    .affiliation span {
-      display: inline-block;
-      margin-right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
     }
 
     .hero p {
@@ -299,6 +304,7 @@
       height: 14px;
       border-radius: 50%;
       background: var(--neon-red);
+      flex-shrink: 0;
     }
 
     /* ===== ゲーム作品カード ===== */
@@ -332,12 +338,13 @@
     }
 
     .work-title {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
     }
 
     .work-links {
       display: flex;
+      flex-wrap: wrap;
       gap: 10px;
     }
 
@@ -404,7 +411,9 @@
       transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
-    .slides-track img {
+    .slides-track img,
+    .media-box img,
+    .media-box video {
       width: 100%;
       height: 100%;
       flex-shrink: 0;
@@ -426,7 +435,7 @@
       height: 12px;
       border-radius: 999px;
       border: 2px solid var(--border-color);
-      background-color: #d5dbe7; /* 未選択時の灰色 */
+      background-color: #d5dbe7;
       cursor: pointer;
       padding: 0;
       transition: all 0.25s ease;
@@ -438,16 +447,8 @@
     }
 
     .slider-dot.active {
-      width: 26px; /* 選択中は少し横長カプセルに */
+      width: 26px;
       background-color: var(--neon-red);
-    }
-
-    .media-box img,
-    .media-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
     /* 基本情報エリア */
@@ -509,7 +510,7 @@
     }
 
     .implemented-list li {
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     /* ===== フッター ===== */
@@ -526,13 +527,25 @@
       .work-body {
         grid-template-columns: 1fr;
       }
+      .work-card {
+        padding: 24px 20px;
+        border-radius: 28px;
+      }
       header {
         flex-direction: column;
-        gap: 12px;
+        gap: 10px;
         border-radius: 28px;
+        padding: 14px 18px;
+      }
+      .logo {
+        font-size: 1rem;
       }
       .hero {
         padding: 28px 22px;
+        border-radius: 28px;
+      }
+      .hero h1 {
+        font-size: 1.65rem;
       }
     }
   </style>
@@ -623,9 +636,9 @@
             <div class="media-slider">
               <div class="media-box">
                 <div class="slides-track">
-                  <img src="images/work01-1.png" alt="作品1のスクリーンショット1">
-                  <img src="images/work01-2.png" alt="作品1のスクリーンショット2">
-                  <img src="images/work01-3.png" alt="作品1のスクリーンショット3">
+                  <img src="images/work01-1.png" alt="ジェラードン サムネかるた スクリーンショット1">
+                  <img src="images/work01-2.png" alt="ジェラードン サムネかるた スクリーンショット2">
+                  <img src="images/work01-3.png" alt="ジェラードン サムネかるた スクリーンショット3">
                 </div>
               </div>
               <!-- 下の丸いドットはJSで自動生成されます -->
@@ -652,9 +665,9 @@
               <div class="implemented-block">
                 <span class="spec-label">実装したゲーム内容</span>
                 <ul class="implemented-list">
-                  <li>画面上部に表示されたタイトルに合うサムネイルを選択する</li>
-                  <li>シーン移行もなくしたシンプルな設計</li>
-                  <li>CSVデータとScriptableObjectを使用<br>更に一括設定できるツールも活用</li>
+                  <li>画面上部に表示されたタイトルに合うサムネイルを選択する早押しシステム</li>
+                  <li>シーン移行をなくしたシンプルな画面・状態管理設計</li>
+                  <li>CSVデータとScriptableObjectの連携、および一括設定ツールの活用</li>
                 </ul>
               </div>
             </div>
@@ -672,8 +685,15 @@
           </div>
 
           <div class="work-body">
-            <div class="media-box">
-              ゲーム画面のスクリーンショット<br>（16:9 推奨）
+            <div class="media-slider">
+              <div class="media-box">
+                <div class="slides-track">
+                  <!-- 画像を入れる場合は下のコメントを外してパスを指定 -->
+                  <!-- <img src="images/work02-1.png" alt="作品2のスクリーンショット1"> -->
+                  <span>ゲーム画面のスクリーンショット<br>（16:9 推奨）</span>
+                </div>
+              </div>
+              <div class="slider-dots" aria-label="スライド切り替え"></div>
             </div>
 
             <div class="info-box">
@@ -711,7 +731,8 @@
       &copy; 2026 Hibiki Koga Portfolio. All Rights Reserved.
     </footer>
   </div>
-<script>
+
+  <script>
     document.querySelectorAll('.media-slider').forEach((slider) => {
       const track = slider.querySelector('.slides-track');
       const dotsContainer = slider.querySelector('.slider-dots');
@@ -728,9 +749,7 @@
         dot.setAttribute('aria-label', `${index + 1}枚目の画像を表示`);
 
         dot.addEventListener('click', () => {
-          // スライドを横移動
           track.style.transform = `translateX(-${index * 100}%)`;
-          // アクティブなドットを更新
           dotsContainer.querySelectorAll('.slider-dot').forEach((d) => d.classList.remove('active'));
           dot.classList.add('active');
         });
