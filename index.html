@@ -210,18 +210,25 @@
     }
 
     .avatar {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      border: 3px solid var(--border-color);
-      background: linear-gradient(135deg, var(--neon-blue), var(--neon-yellow));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    border: 3px solid var(--border-color);
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-yellow));
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
 
     .hero-info {
       flex: 1;
@@ -583,8 +590,10 @@
     </header>
 
     <!-- プロフィール -->
-    <section id="about" class="hero">
-      <div class="avatar">ICON</div>
+<section id="about" class="hero">
+      <div class="avatar">
+        <img src="images/icon.png" alt="プロフィールアイコン">
+      </div>
       <div class="hero-info">
         <span class="role-badge">ゲームプログラマー志望</span>
         <h1>古賀 響希 / Hibiki Koga</h1>
@@ -605,7 +614,7 @@
         </div>
         <div class="sns-links">
           <!-- TODO: ご自身のX (Twitter) / GitHub URLに書き換えてください -->
-          <a href="https://x.com/" class="btn-pill blue" target="_blank" rel="noopener">Twitter (X)</a>
+          <a href="https://x.com/Velle_selk" class="btn-pill blue" target="_blank" rel="noopener">Twitter (X)</a>
           <a href="https://github.com/" class="btn-pill" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
